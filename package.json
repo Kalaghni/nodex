@@ -1,7 +1,7 @@
 {
   "name": "nodex",
   "version": "1.0.0",
-  "description": "Hexagonal grid architecture diagram tool",
+  "description": "Architecture diagrams on a hexagonal grid, with traffic tracing, outage simulation, live monitoring, a 3D view and an MCP server",
   "type": "module",
   "bin": {
     "nodex-mcp": "server/stdio.js",

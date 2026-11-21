@@ -2,7 +2,9 @@
 
 Architecture diagramming on a hexagonal grid. Nodex is a single-page React app for sketching systems as hexagon nodes, connections, and colored zones — with nesting, multi-tab documents, and files that live on your device.
 
-![](public/favicon.svg)
+![A Nodex diagram of a SaaS platform: clients flow through an edge zone and failover load balancers into web and API pools, backed by a Postgres quorum, Redis, and an async job pipeline, with four colored traffic channels](docs/screenshot.png)
+
+<sub>[`examples/saas-platform.json`](examples/saas-platform.json): drop it on the page to open it. Try *Simulate* and fail a load balancer, or isolate the **Jobs** channel.</sub>
 
 ## Features
 
@@ -69,6 +71,9 @@ The agent probes whatever it's asked to, so lock it down when anyone else can re
 Ping uses the system `ping` binary (no shell; the Docker image runs it as an unprivileged user). Where no `ping` is available, ping checks show as *can't check* — use a TCP or HTTP check instead.
 
 ### 3D view
+
+![The same SaaS platform diagram in the 3D view: each node stands on a raised hexagon with a 3D model of its icon, and zones become translucent floors](docs/screenshot-3d.png)
+
 - Switch **2D / 3D** in the toolbar to see the current diagram level as a 3D scene: every node stands on a raised hexagon with a **3D model of its icon**, zones become translucent floors with low walls, and connections (with their channel strands, arrowheads and labels) run between them
 - **Every icon has a matching 3D model** (all 86, built procedurally — nothing to download), tinted with the node's color
 - **Per-node override** (edit the node → *3D model*, with a live turntable preview):
@@ -96,7 +101,7 @@ The simulation understands redundancy through a few optional properties:
 
 Nodes on a zone's cells are its members, and traffic aimed at a zone is spread across them. A node that can no longer forward any of its channel traffic (an LB with no healthy backends) becomes unavailable too. Unclassified links without channels — monitoring, management — never cascade failures.
 
-Try it with [`examples/ha-web-stack.json`](examples/ha-web-stack.json): edge LBs with keepalived, a MaxScale VIP trio in front of a Galera quorum, a Patroni cluster, and four traffic channels.
+Try it with [`examples/saas-platform.json`](examples/saas-platform.json) (the screenshot above: failover load balancers, a Postgres quorum, required dependencies on Auth and Redis) or [`examples/ha-web-stack.json`](examples/ha-web-stack.json): edge LBs with keepalived, a MaxScale VIP trio in front of a Galera quorum, a Patroni cluster, and four traffic channels.
 
 ### Editing
 - **Multi-select**: marquee (drag on empty canvas), Ctrl+Click to toggle, Ctrl+A for all
